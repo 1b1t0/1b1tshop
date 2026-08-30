@@ -1,0 +1,213 @@
+:root {
+    --bg-color: #0b0713;
+    --card-bg: #150f24;
+    --purple-primary: #9b30ff;
+    --purple-glow: #bd5eff;
+    --text-color: #f3e8ff;
+    --accent-red: #ff334b;
+    --border-color: #3b2361;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #180b2b 0%, #0b0713 100%);
+    border-bottom: 2px solid var(--purple-primary);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px var(--purple-primary);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+header h1 {
+    color: var(--purple-glow);
+    margin: 0;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px rgba(155, 48, 255, 0.5);
+}
+
+header p {
+    color: #bfa1ff;
+    margin-top: 5px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.kit-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.kit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(155, 48, 255, 0.4);
+    border-color: var(--purple-primary);
+}
+
+/* Större och knivskarpa bilder i rutnätet */
+.kit-card img {
+    width: 100%;
+    max-width: 270px;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+    margin-bottom: 12px;
+}
+
+.kit-card h3 {
+    font-size: 1.2rem;
+    margin: 10px 0 5px 0;
+    color: #fff;
+}
+
+.price {
+    color: #55ff55;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.kit-card button, .purchase-modal-btn {
+    background-color: var(--purple-primary);
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.2s;
+    font-size: 1rem;
+}
+
+.kit-card button:hover, .purchase-modal-btn:hover {
+    background-color: var(--purple-glow);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Modal Popup Styling */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-content {
+    background-color: #150f24;
+    border: 2px solid var(--purple-primary);
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 35px rgba(155, 48, 255, 0.6);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--purple-glow);
+    font-size: 1.8rem;
+}
+
+/* Större och skarpare bild i popupen */
+.modal-content img {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+    margin: 10px 0 5px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: #000;
+}
+
+.modal-description {
+    color: #d1b3ff;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: #aaa;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+#success-message {
+margin-top: 15px;
+background-color: rgba(46, 204, 113, 0.2);
+border: 1px solid #2ecc71;
+color: #2ecc71;
+padding: 15px;
+border-radius: 5px;
+text-align: center;
+font-weight: bold;
+line-height: 1.5;
+font-size: 1rem;
+}

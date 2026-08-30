@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1B1T - Anarchy Server Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="image/server-icon.png" alt="1B1T Logo" class="logo">
+            <h1>1B1T ANARCHY SHOP</h1>
+        </div>
+        <p>The most brutal anarchy experience. Fast automated kit delivery.</p>
+    </header>
+
+    <div class="container">
+        <!-- Products Grid (Kit 1 to 9) -->
+        <div class="shop-grid">
+            <div class="kit-card" onclick="openModal('Lyzion13 Decorating Kit', 'image/1.png', 'Includes 64x Enchanting Tables, Sea Lanterns, Crying Obsidian, Skulls and decoration blocks.')">
+                <img src="image/1.png" alt="Lyzion13 Decorating Kit">
+                <h3>Lyzion13 Decorating Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+
+            <div class="kit-card" onclick="openModal('Illegal Kit', 'image/2.png', 'Contains rare illegal blocks, stacked items and glitched items for 1B1T.')">
+                <img src="image/2.png" alt="Illegal Kit">
+                <h3>Illegal Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+
+            <div class="kit-card" onclick="openModal('Lyzion13 Kit', 'image/3.png', 'Standard high-tier PvP and utility kit with god apples, armor, and tools.')">
+                <img src="image/3.png" alt="Lyzion13 Kit">
+                <h3>Lyzion13 Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+
+            <div class="kit-card" onclick="openModal('Lyzion13 Explorer Kit', 'image/4.png', 'Packed with Elytra, rockets, maps, obsidian, and essential travel supplies.')">
+                <img src="image/4.png" alt="Lyzion13 Explorer Kit">
+                <h3>Lyzion13 Explorer Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+
+            <div class="kit-card" onclick="openModal('Lyzion13 Greifing Kit', 'image/5.png', 'Maximum destruction bundle featuring 64x TNT stacks, Withers, and obsidian.')">
+                <img src="image/5.png" alt="Lyzion13 Greifing Kit">
+                <h3>Lyzion13 Greifing Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+
+            <div class="kit-card" onclick="openModal('Lyzion13 Totem Kit', 'image/6.png', 'A full inventory worth of Totems of Undying to keep you alive in fights.')">
+                <img src="image/6.png" alt="Lyzion13 Totem Kit">
+                <h3>Lyzion13 Totem Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+
+            <div class="kit-card" onclick="openModal('Lyzion13 Armor & Tools Kit', 'image/7.png', 'Multiple sets of enchanted diamond armor, netherite tools, and weapons.')">
+                <img src="image/7.png" alt="Lyzion13 Armor and Tools Kit">
+                <h3>Lyzion13 Armor & Tools Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+
+            <div class="kit-card" onclick="openModal('Lyzion13 PvP Kit', 'image/8.png', 'Optimized combat kit with End Crystals, Obsidian, God Apples, and Totems.')">
+                <img src="image/8.png" alt="Lyzion13 PvP Kit">
+                <h3>Lyzion13 PvP Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+
+            <div class="kit-card" onclick="openModal('Lyzion13 Crystal Kit', 'image/9.png', 'Heavy supply of End Crystals and Obsidian for crystal pvp domination.')">
+                <img src="image/9.png" alt="Lyzion13 Crystal Kit">
+                <h3>Lyzion13 Crystal Kit</h3>
+                <p class="price">Price: 0$</p>
+                <button>Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kit Info & Order Modal Popup -->
+    <div id="kitModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Kit Name</h2>
+
+            <!-- Större bild och pris under -->
+            <img id="modal-img" src="" alt="Kit Preview">
+            <p class="price">Price: 0$</p>
+            <p id="modal-desc" class="modal-description">Description goes here...</p>
+
+            <!-- Order Button & Success Message -->
+            <div id="modal-action-area">
+                <button id="initial-order-btn" class="purchase-modal-btn" onclick="completeOrder()">Order</button>
+                <div id="success-message" class="hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentModalKitName = "";
+
+        function openModal(kitName, imgSrc, description) {
+            currentModalKitName = kitName;
+            document.getElementById('modal-title').innerText = kitName;
+            document.getElementById('modal-img').src = imgSrc;
+            document.getElementById('modal-desc').innerText = description;
+
+            // Återställ vy i modalen
+            document.getElementById('success-message').classList.add('hidden');
+            document.getElementById('initial-order-btn').classList.remove('hidden');
+
+            document.getElementById('kitModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('kitModal').classList.add('hidden');
+        }
+
+        function completeOrder() {
+            document.getElementById('initial-order-btn').classList.add('hidden');
+            const successDiv = document.getElementById('success-message');
+
+            successDiv.innerHTML = `Thank you for your order! in game type <br><strong>/tell Lyzion13 i ordered ${currentModalKitName}</strong><br> and you get your kit in a few mins!`;
+            successDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>h
