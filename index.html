@@ -107,7 +107,7 @@
         let currentModalKitName = "";
 
         function openModal(kitName, imgSrc, description) {
-            currentModalKitName = kitName;
+            currentModalKitName = kitName.toUpperCase();
             document.getElementById('modal-title').innerText = kitName;
             document.getElementById('modal-img').src = imgSrc;
             document.getElementById('modal-desc').innerText = description;
@@ -127,7 +127,7 @@
             document.getElementById('initial-order-btn').classList.add('hidden');
             const successDiv = document.getElementById('success-message');
 
-            successDiv.innerHTML = `Thank you for your order! in game type <br><strong>/tell Lyzion13 i ordered ${currentModalKitName}</strong><br> and you get your kit in a few mins!`;
+            successDiv.innerHTML = `In game type <br><strong>/msg sonakrieskitbot !kit ${currentModalKitName}</strong><br> and you get your kit in a few seconds!`;
             successDiv.classList.remove('hidden');
         }
     </script>
